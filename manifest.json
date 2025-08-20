@@ -1,13 +1,22 @@
 {
-    "manifest_version": 2,
+    "manifest_version": 3,
     "name": "LanguageLabeler",
-    "version": "1.0",
-
-    "description": "Adds language label to LinkedIn job postings",
-
+    "version": "2.0",
+    "description": "Adds language label to any job posting",
+    "permissions": [
+        "contextMenus",
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
     "content_scripts": [
         {
-            "matches": ["*://*.linkedin.com/jobs/*"],
+            "matches": ["<all_urls>"],
             "js": ["language.js"]
         }
     ]
